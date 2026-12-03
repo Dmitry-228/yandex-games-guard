@@ -1,0 +1,85 @@
+﻿=== Yandex Games Guard: самотест ===
+Время: 2026-12-03 11:26:08
+Папка данных: C:\Users\domin\AppData\Local\Temp\dsh-lAtraV\ygg-st
+
+--- 1. Открытые окна браузеров ---
+Окон браузеров найдено: 4
+  [Идеи полезного софта - Google Chrome]
+  [ChatGPT]
+  [Giant Rooks - Want It Back]
+  [Мониторинг запуска Яндекс Игр у детей — DeepSeek Harness]
+Браузер запущен: True
+Заголовки читаются: True
+Открыта страница Яндекс Игр: False
+
+--- 2. История браузеров ---
+Профилей найдено: 4
+  Chrome / Default (domin)  ->  C:\Users\domin\AppData\Local\Google\Chrome\User Data\Default\History
+  Chrome / Profile 1 (domin)  ->  C:\Users\domin\AppData\Local\Google\Chrome\User Data\Profile 1\History
+  Chrome / Guest Profile (domin)  ->  C:\Users\domin\AppData\Local\Google\Chrome\User Data\Guest Profile\History
+  Edge / Default (domin)  ->  C:\Users\domin\AppData\Local\Microsoft\Edge\User Data\Default\History
+Последние записи Chrome/Default: 8
+  [    ] 2026-12-03 11:13:15  https://chatgpt.com/c/6b112475-39b4-83ed-98c5-e1c4c7a7c3d6
+  [    ] 2026-12-03 11:13:14  https://chatgpt.com/c/local-chatgpt%3A76106d02-20e6-443f-9881-3cc1469a4fd3
+  [    ] 2026-12-03 11:12:36  https://chatgpt.com/
+  [    ] 2026-12-03 10:51:26  https://lk2.stgau.ru/webapp/#/Rasp/Group/22913
+  [    ] 2026-12-03 10:42:11  https://www.youtube.com/watch?v=-G47_B7uon0&t=1589s
+  [    ] 2026-12-03 10:41:52  https://www.youtube.com/
+  [    ] 2026-12-03 10:34:42  https://smartapi.pro/dashboard
+  [    ] 2026-12-03 10:31:44  https://funpay.com/lots/4624/
+Последние записи Chrome/Profile 1: 8
+  [    ] 2026-05-30 10:12:46  https://www.figma.com/design/LnNI7xmmZ0gkcaR4tGP9oN/%D1%82%D0%B0%D0%B4%D0%B6%D0%B8%D0%BA--%D0%A4%D0%B5%D0%B4%D0%B8%D0%BD-%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC-?node-id=23-8
+  [    ] 2026-05-30 10:12:07  https://www.figma.com/design/LnNI7xmmZ0gkcaR4tGP9oN/%D1%82%D0%B0%D0%B4%D0%B6%D0%B8%D0%BA-(%D0%A4%D0%B5%D0%B4%D0%B8%D0%BD-%D0%9C%D0%B0%D0%BA%D1%81%D0%B8%D0%BC)?node-id=23-8&t=UMKnHatMJbrzGBFB-0
+  [    ] 2026-05-30 08:37:28  https://docs.google.com/spreadsheets/d/182iljkNayhduE3Jeg2cmzlQ4eILRlRzfDFvcERbsVzo/edit?pli=1&gid=1042667535#gid=1042667535
+  [    ] 2026-05-30 08:37:28  https://docs.google.com/spreadsheets/d/182iljkNayhduE3Jeg2cmzlQ4eILRlRzfDFvcERbsVzo/edit?gid=1042667535&pli=1#gid=1042667535
+  [    ] 2026-05-30 08:37:24  https://docs.google.com/spreadsheets/d/182iljkNayhduE3Jeg2cmzlQ4eILRlRzfDFvcERbsVzo/edit?gid=1042667535#gid=1042667535
+  [    ] 2026-05-30 08:37:24  https://accounts.google.com/ServiceLogin?service=wise&passive=1209600&osid=1&continue=https://docs.google.com/spreadsheets/d/182iljkNayhduE3Jeg2cmzlQ4eILRlRzfDFvcERbsVzo/edit?gid%3D1042667535&followup=https://docs.google.com/spreadsheets/d/182iljkNayhduE3Jeg2cmzlQ4eILRlRzfDFvcERbsVzo/edit?gid%3D1042667535&ltmpl=sheets&authuser=0#gid=1042667535
+  [    ] 2026-05-30 08:37:24  https://docs.google.com/accounts/SetOSID?authuser=0&continue=https://docs.google.com/spreadsheets/d/182iljkNayhduE3Jeg2cmzlQ4eILRlRzfDFvcERbsVzo/edit?gid%3D1042667535%26pli%3D1%26authuser%3D0&osidt=ALWU2csBvcjL--rN-7KorgmQ4M9qwR9UzP7lVbb8p6EWAMVpkTOSmZGnUpbmC0pRgSKah0Rj3k1duh5KgiqzYbp0bZL99cgVnYso911haT9_Q5Z5Vq8KE9ZFsLMooqANIBS7q-Pl9PVffR0yYX5kmb6Pho44cPPNIi-WWldQUt-ccUASxhCxAa4p_Q-hhyEyQhnmbYssG1Dyhh6lEvKgOBeSNYxX7Fa61GMl4teR39empmSPXttHCo0jaSvYXeZfyXU4e4Yh7Nsm7sp7-ezPAWl7dVEjTM7GjpUANnhBoJUSzIQZgt31-N13vD2OPVz92vYYBrVrMtMelLThYLCEc-J2O6dBrq7-_HLcK5r9EzCl2oXya-GYR075jLXYMvutH_DGImcKBERlRlA-3W2BQRU-lGviRcwg1Vp4JWPojzRxhtNcca_fNa9TTxCx8tq_EN_gLbWSJlQ4v3wgbId6X8gCIl8vjYKWfOY7TfPhCrGU-T-LsueljZw#gid=1042667535
+  [    ] 2026-05-30 08:37:24  https://docs.google.com/spreadsheets/d/182iljkNayhduE3Jeg2cmzlQ4eILRlRzfDFvcERbsVzo/edit?gid=1042667535&pli=1&authuser=0#gid=1042667535
+Последние записи Chrome/Guest Profile: 0
+Последние записи Edge/Default: 8
+  [    ] 2026-12-01 12:31:47  file:///C:/Program%20Files%20(x86)/1cv8t/8.3.27.1508/readme.htm
+  [    ] 2026-11-06 14:10:18  https://go.microsoft.com/fwlink/?linkid=2171119
+  [    ] 2026-11-06 14:10:18  https://www.bing.com/search?q=%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%BA%D0%B0%20%D0%BE%D0%B1%20%D0%B8%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D0%BD%D0%B8%D0%B8%20%D0%BF%D1%80%D0%BE%D0%B2%D0%BE%D0%B4%D0%BD%D0%B8%D0%BA%D0%B0%20%D0%B2%20windows%C2%A011&filters=guid:%22a2d33543-5242-788d-8994-b0be10ae5bca_win11-ru-dia%22%20lang:%22ru%22&form=S00028
+  [    ] 2026-10-19 01:02:34  file:///C:/Users/domin/Desktop/Lab2_Yulamanova/index.html
+  [    ] 2026-10-19 01:02:29  file:///C:/Users/domin/Desktop/Lab2_Yulamanova/fuser.html?username=%D0%B2%D0%B0%D0%BF%D0%B2%D0%B0%D0%BF&password=34565676&role=friend
+  [    ] 2026-10-19 01:02:06  file:///C:/Users/domin/Desktop/Lab2_Yulamanova/main.html
+  [    ] 2026-10-19 01:02:04  file:///C:/Users/domin/Desktop/Lab2_Yulamanova/Lab1_Yulamanova/Yulamanova_page3.html
+  [    ] 2026-10-19 01:02:00  file:///C:/Users/domin/Desktop/Lab2_Yulamanova/Lab1_Yulamanova/Yulamanova_page2.html
+
+--- 3. Состояние последней игры в истории ---
+  игр нет
+
+--- 4. Распознавание ссылок (url) ---
+  ДА  https://yandex.ru/games/
+  ДА  https://yandex.ru/games/app/123456
+  ДА  https://yandex.ru/games/catalog?category=all
+  ДА  https://games.yandex.ru/
+  ДА  https://app-123456.ya.ru/
+  нет https://yandex.ru/maps/
+  нет https://education.yandex.ru/schoolbook/teams/1
+  нет https://ya.ru/
+  нет https://yandex.ru/gamesearch?text=1
+
+--- 5. Распознавание заголовков окон (title) ---
+  ДА  Три в ряд — Яндекс Игры
+  ДА  Играть онлайн — Яндекс Игры
+  ДА  Яндекс Игры - Yandex Browser
+  ДА  Yandex Games - Google Chrome
+  нет Яндекс Учебник
+  нет Яндекс Карты — транспорт, навигация
+  нет Почта — Яндекс
+  нет Маланин Д.А. - Google Таблицы - Google Chrome
+  нет ChatGPT
+  нет main.ipynb - code - Visual Studio Code
+
+--- 6. Окружение ---
+Пользователь: domin
+Сессия: 4
+Активных сессий: 4
+Экранов: 2
+  \\.\DISPLAY1  {X=0,Y=0,Width=1646,Height=1097}  (основной)
+  \\.\DISPLAY2  {X=2880,Y=0,Width=1920,Height=1080}
+Сирена: C:\Users\domin\AppData\Local\Temp\dsh-lAtraV\yandex-games-guard-alarm.wav
+Автозапуск включён: False
+Версия .NET: 4.0.30319.42000
