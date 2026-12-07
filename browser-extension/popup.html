@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Yandex Games Guard</title>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="settings.js"></script>
+    <script defer src="popup.js"></script>
+</head>
+<body class="popup">
+    <h1>Yandex Games Guard</h1>
+    <label for="mode">При открытии Яндекс Игр</label>
+    <select id="mode" disabled>
+        <option value="close">Закрывать вкладку</option>
+        <option value="warning">Показывать предупреждение</option>
+    </select>
+    <button id="pause" disabled>Пауза на 15 минут</button>
+    <p id="status" role="status">Загрузка настроек…</p>
+</body>
+</html>

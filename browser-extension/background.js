@@ -1,29 +1,32 @@
+importScripts("settings.js");
+
 const scanAlarm = "check-open-game-tabs";
-const bridgeUrl = "http://127.0.0.1:47653/close-tab";
+const warningUrl = chrome.runtime.getURL("warning.html");
+const gameUrl = /^https?:\/\/(?:yandex\.(?:ru|com|by|kz|com\.tr|net)\/games|yandex\.ru\/play|ya\.ru\/(?:games|app)|games\.yandex\.(?:ru|com|net)|(?:app-[a-z0-9-]+|[0-9]{4,})\.ya\.ru|(?:[a-z0-9-]+\.)*games\.s3\.yandex\.net)(?:[/?#]|$)/i;
+const checking = new Set();
 
-async function checkTab(tabId, originalUrl) {
+async function checkTab(tabId, url) {
+    if (!gameUrl.test(url) || checking.has(tabId)) return;
+
+    checking.add(tabId);
     try {
-        const url = new URL(originalUrl);
-        if (url.protocol !== "http:" && url.protocol !== "https:") return;
-        if (!/^\/(?:games|app|play)(?:\/|$)/i.test(url.pathname) &&
-            !/^(?:games\.yandex\.|(?:[a-z0-9-]+\.)*games\.s3\.yandex\.net$|(?:app-[a-z0-9-]+|[0-9]{4,})\.ya\.ru$)/i.test(url.hostname)) return;
+        const [tab, settings] = await Promise.all([
+            chrome.tabs.get(tabId),
+            chrome.storage.local.get(defaultSettings)
+        ]);
+        if (settings.pausedUntil > Date.now() ||
+            tab.url !== url || (tab.pendingUrl && tab.pendingUrl !== url)) return;
 
-        const address = new URL(bridgeUrl);
-        address.searchParams.set("url", url.origin + url.pathname);
-        const response = await fetch(address, {
-            headers: { "X-YGG-Extension": "1" },
-            cache: "no-store",
-            redirect: "error",
-            signal: AbortSignal.timeout(1500)
-        });
-        if (response.status !== 204 || response.headers.get("X-YGG-Bridge") !== "1") return;
-
-        const current = await chrome.tabs.get(tabId);
-        if (current.url === originalUrl && (!current.pendingUrl || current.pendingUrl === originalUrl)) {
+        if (settings.mode === "warning") {
+            await chrome.tabs.update(tabId, { url: warningUrl });
+        } else {
             await chrome.tabs.remove(tabId);
         }
-    } catch {
-        // The tab may be gone, or the desktop guard may be offline.
+    } catch (error) {
+        // A tab can vanish between onUpdated and the action.
+        if (!/No tab with id|Invalid tab ID/i.test(error.message)) console.warn(error);
+    } finally {
+        checking.delete(tabId);
     }
 }
 
@@ -32,16 +35,23 @@ async function scanTabs() {
     await Promise.all(tabs.filter(tab => tab.url).map(tab => checkTab(tab.id, tab.url)));
 }
 
-function startScan() {
-    chrome.alarms.create(scanAlarm, { periodInMinutes: 1 });
-    scanTabs();
+async function startScan() {
+    await chrome.alarms.create(scanAlarm, { periodInMinutes: 1 });
+    await scanTabs();
 }
 
-chrome.runtime.onInstalled.addListener(startScan);
-chrome.runtime.onStartup.addListener(startScan);
+function run(task) {
+    task.catch(error => console.warn(error));
+}
+
+chrome.runtime.onInstalled.addListener(() => run(startScan()));
+chrome.runtime.onStartup.addListener(() => run(startScan()));
 chrome.alarms.onAlarm.addListener(alarm => {
-    if (alarm.name === scanAlarm) scanTabs();
+    if (alarm.name === scanAlarm) run(scanTabs());
 });
-chrome.tabs.onUpdated.addListener((tabId, change) => {
-    if (change.url) checkTab(tabId, change.url);
+chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === "local" && (changes.mode || changes.pausedUntil)) run(scanTabs());
+});
+chrome.tabs.onUpdated.addListener((tabId, change, tab) => {
+    if (change.url || change.status === "complete") run(checkTab(tabId, change.url || tab.url));
 });

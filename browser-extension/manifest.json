@@ -1,11 +1,10 @@
 {
   "manifest_version": 3,
   "name": "Yandex Games Guard",
-  "version": "0.1.0",
-  "description": "Закрывает вкладки с Яндекс Играми, если этот режим выбран в Yandex Games Guard.",
-  "permissions": ["alarms"],
+  "version": "0.2.0",
+  "description": "Закрывает вкладки с Яндекс Играми или показывает предупреждение.",
+  "permissions": ["alarms", "storage"],
   "host_permissions": [
-    "http://127.0.0.1/*",
     "*://yandex.ru/*",
     "*://yandex.com/*",
     "*://yandex.by/*",
@@ -18,5 +17,6 @@
     "*://*.games.s3.yandex.net/*",
     "*://*.ya.ru/*"
   ],
-  "background": { "service_worker": "background.js" }
+  "background": { "service_worker": "background.js" },
+  "action": { "default_popup": "popup.html", "default_title": "Настройки Yandex Games Guard" }
 }
