@@ -5,7 +5,7 @@ const status = document.querySelector("#status");
 let settings;
 
 async function refresh() {
-    settings = await chrome.storage.local.get(defaultSettings);
+    settings = await extension.storage.local.get(defaultSettings);
     mode.value = settings.mode;
     renderPause();
     mode.disabled = false;
@@ -22,7 +22,7 @@ async function save(values) {
     mode.disabled = true;
     pause.disabled = true;
     try {
-        await chrome.storage.local.set(values);
+        await extension.storage.local.set(values);
         await refresh();
     } catch {
         status.textContent = "Не удалось сохранить настройки. Откройте меню снова.";
