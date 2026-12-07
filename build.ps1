@@ -4,7 +4,7 @@
 
 .DESCRIPTION
     Использует компилятор C#, который уже входит в Windows (.NET Framework 4.x),
-    поэтому ничего устанавливать не нужно. Результат: dist\YandexGamesGuard.exe
+    поэтому ничего устанавливать не нужно. Результат: программа и установщик в dist.
 #>
 [CmdletBinding()]
 param(
@@ -69,5 +69,24 @@ if ($code -ne 0 -or -not (Test-Path $exe)) {
 
 $size = [math]::Round((Get-Item $exe).Length / 1KB, 1)
 Write-Host "Готово: $exe ($size КБ)" -ForegroundColor Green
+
+$setup = Join-Path $OutputDir 'YandexGamesGuardSetup.exe'
+$setupArguments = @(
+    '/nologo'
+    '/target:winexe'
+    '/optimize+'
+    "/out:$setup"
+    "/resource:$exe,YandexGamesGuard.exe"
+    '/r:System.Windows.Forms.dll'
+    '/r:Microsoft.CSharp.dll'
+    (Join-Path $root 'setup\Setup.cs')
+    (Join-Path $srcDir 'StartupInstaller.cs')
+    (Join-Path $srcDir 'Settings.cs')
+)
+& $csc $setupArguments
+if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $setup)) {
+    throw 'Сборка установщика не удалась.'
+}
+Write-Host "Готово: $setup" -ForegroundColor Green
 Write-Host ''
-Write-Host 'Дальше: .\install.ps1 — установит сторож и включит автозапуск.' -ForegroundColor Gray
+Write-Host 'Для установки откройте YandexGamesGuardSetup.exe.' -ForegroundColor Gray

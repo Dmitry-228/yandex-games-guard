@@ -25,6 +25,7 @@ namespace YandexGamesGuard
         private CheckBox _enabledBox;
         private CheckBox _speakBox;
         private CheckBox _startupBox;
+        private ComboBox _gameActionBox;
         private NumericUpDown _pollBox;
         private NumericUpDown _graceBox;
         private TextBox _messageBox;
@@ -245,38 +246,48 @@ namespace YandexGamesGuard
                 AutoSize = true
             };
 
-            var pollLabel = new Label { Text = "Проверять каждые, сек:", Location = new Point(18, 108), AutoSize = true };
+            var gameActionLabel = new Label { Text = "При открытии игры:", Location = new Point(18, 106), AutoSize = true };
+            _gameActionBox = new ComboBox
+            {
+                DropDownStyle = ComboBoxStyle.DropDownList,
+                Location = new Point(210, 103),
+                Width = 330
+            };
+            _gameActionBox.Items.Add("Показывать предупреждение");
+            _gameActionBox.Items.Add("Закрывать вкладку (нужно расширение)");
+
+            var pollLabel = new Label { Text = "Проверять каждые, сек:", Location = new Point(18, 138), AutoSize = true };
             _pollBox = new NumericUpDown
             {
-                Location = new Point(210, 105),
+                Location = new Point(210, 135),
                 Width = 80,
                 Minimum = 1,
                 Maximum = 60,
                 Value = 2
             };
 
-            var graceLabel = new Label { Text = "Дать шанс закрыть, сек:", Location = new Point(18, 138), AutoSize = true };
+            var graceLabel = new Label { Text = "Дать шанс закрыть, сек:", Location = new Point(18, 168), AutoSize = true };
             _graceBox = new NumericUpDown
             {
-                Location = new Point(210, 135),
+                Location = new Point(210, 165),
                 Width = 80,
                 Minimum = 0,
                 Maximum = 120,
                 Value = 3
             };
 
-            var messageLabel = new Label { Text = "Текст на экране:", Location = new Point(18, 172), AutoSize = true };
+            var messageLabel = new Label { Text = "Текст на экране:", Location = new Point(18, 202), AutoSize = true };
             _messageBox = new TextBox
             {
-                Location = new Point(18, 194),
+                Location = new Point(18, 224),
                 Width = 660,
                 Text = "Игры в Яндекс Играх на этом ноутбуке запрещены."
             };
 
-            var pinLabel = new Label { Text = "PIN родителя:", Location = new Point(18, 232), AutoSize = true };
+            var pinLabel = new Label { Text = "PIN родителя:", Location = new Point(18, 262), AutoSize = true };
             _pinBox = new TextBox
             {
-                Location = new Point(210, 229),
+                Location = new Point(210, 259),
                 Width = 120,
                 UseSystemPasswordChar = true
             };
@@ -284,7 +295,7 @@ namespace YandexGamesGuard
             var saveButton = new Button
             {
                 Text = "Сохранить настройки",
-                Location = new Point(18, 270),
+                Location = new Point(18, 300),
                 Size = new Size(200, 36)
             };
             saveButton.Click += delegate { SaveSettingsFromUi(); };
@@ -292,7 +303,7 @@ namespace YandexGamesGuard
             var resetButton = new Button
             {
                 Text = "Сбросить PIN на 1234",
-                Location = new Point(230, 270),
+                Location = new Point(230, 300),
                 Size = new Size(200, 36)
             };
             resetButton.Click += delegate
@@ -305,6 +316,8 @@ namespace YandexGamesGuard
             page.Controls.Add(_enabledBox);
             page.Controls.Add(_speakBox);
             page.Controls.Add(_startupBox);
+            page.Controls.Add(gameActionLabel);
+            page.Controls.Add(_gameActionBox);
             page.Controls.Add(pollLabel);
             page.Controls.Add(_pollBox);
             page.Controls.Add(graceLabel);
@@ -534,6 +547,7 @@ namespace YandexGamesGuard
             _enabledBox.Checked = _settings.Enabled;
             _speakBox.Checked = _settings.Speak;
             _startupBox.Checked = _settings.StartWithWindows;
+            _gameActionBox.SelectedIndex = _settings.CloseGameTab ? 1 : 0;
             _pollBox.Value = Math.Max(_pollBox.Minimum, Math.Min(_pollBox.Maximum, _settings.PollSeconds));
             _graceBox.Value = Math.Max(_graceBox.Minimum, Math.Min(_graceBox.Maximum, _settings.GraceSeconds));
             _messageBox.Text = _settings.Message;
@@ -545,6 +559,7 @@ namespace YandexGamesGuard
             _settings.Enabled = _enabledBox.Checked;
             _settings.Speak = _speakBox.Checked;
             _settings.StartWithWindows = _startupBox.Checked;
+            _settings.CloseGameTab = _gameActionBox.SelectedIndex == 1;
             _settings.PollSeconds = (int)_pollBox.Value;
             _settings.GraceSeconds = (int)_graceBox.Value;
             _settings.Message = _messageBox.Text;

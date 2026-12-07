@@ -11,6 +11,7 @@ namespace YandexGamesGuard
     internal sealed class GuardSettings
     {
         public bool Enabled = true;
+        public volatile bool CloseGameTab;
         public int PollSeconds = 2;
         public int GraceSeconds = 3;          // how long the game may stay open before the alarm
         public string Message = "Игры в Яндекс Играх на этом ноутбуке запрещены.";
@@ -70,6 +71,7 @@ namespace YandexGamesGuard
             switch (key.ToLowerInvariant())
             {
                 case "enabled": Enabled = ParseBool(value, Enabled); break;
+                case "closegametab": CloseGameTab = ParseBool(value, CloseGameTab); break;
                 case "pollseconds": PollSeconds = ParseInt(value, PollSeconds, 1, 60); break;
                 case "graceseconds": GraceSeconds = ParseInt(value, GraceSeconds, 0, 300); break;
                 case "message": Message = value; break;
@@ -98,6 +100,7 @@ namespace YandexGamesGuard
                 var sb = new StringBuilder();
                 sb.AppendLine("; Yandex Games Guard — настройки. Файл можно править вручную.");
                 sb.AppendLine("Enabled=" + (Enabled ? "1" : "0"));
+                sb.AppendLine("CloseGameTab=" + (CloseGameTab ? "1" : "0"));
                 sb.AppendLine("PollSeconds=" + PollSeconds);
                 sb.AppendLine("GraceSeconds=" + GraceSeconds);
                 sb.AppendLine("CooldownSeconds=" + CooldownSeconds);

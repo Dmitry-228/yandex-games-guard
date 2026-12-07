@@ -65,7 +65,11 @@ namespace YandexGamesGuard
 
         public static bool Install()
         {
-            string exe = AppPaths.ExecutablePath;
+            return Install(AppPaths.ExecutablePath);
+        }
+
+        public static bool Install(string exe)
+        {
             if (string.IsNullOrEmpty(exe))
                 return false;
 

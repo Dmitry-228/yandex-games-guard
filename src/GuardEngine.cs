@@ -38,7 +38,7 @@ namespace YandexGamesGuard
         private readonly Control _uiInvoker;
         private readonly ManualResetEvent _stopSignal = new ManualResetEvent(false);
 
-        private GuardSettings _settings;
+        private volatile GuardSettings _settings;
         private Thread _worker;
         private volatile bool _running;
         private volatile bool _paused;
@@ -48,7 +48,7 @@ namespace YandexGamesGuard
         private DateTime _lastAlarmEndedAt = DateTime.MinValue;
         private DateTime _firstSeenOpenAt = DateTime.MinValue;
         private DateTime _testAlarmUntil = DateTime.MinValue;
-        private bool _parentOverrideUntilClosed;
+        private volatile bool _parentOverrideUntilClosed;
         private volatile bool _alarmActive;
         private BlockScreen _blockScreen;
         private HistoryVisit _currentGame;
@@ -79,6 +79,13 @@ namespace YandexGamesGuard
         public bool IsAlarmActive
         {
             get { return _alarmActive; }
+        }
+
+        public bool ShouldCloseTab(string url)
+        {
+            GuardSettings settings = _settings;
+            return _running && !_paused && !_parentOverrideUntilClosed &&
+                   settings != null && settings.CloseGameTab && GameDetector.IsGameUrl(url);
         }
 
         public HistoryVisit CurrentGame
@@ -236,10 +243,12 @@ namespace YandexGamesGuard
                     return;
 
                 // Grace period: give the child a few seconds to close it themselves.
+                // In tab-closing mode the extension also needs time to try before the fallback.
+                int graceSeconds = _settings.CloseGameTab ? Math.Max(3, _settings.GraceSeconds) : _settings.GraceSeconds;
                 double openFor = (DateTime.Now - _firstSeenOpenAt).TotalSeconds;
-                if (_settings.GraceSeconds > 0 && openFor < _settings.GraceSeconds)
+                if (openFor < graceSeconds)
                 {
-                    RaiseState(GuardState.Watching, "Игра открыта, ждём " + _settings.GraceSeconds + " с");
+                    RaiseState(GuardState.Watching, "Игра открыта, ждём " + graceSeconds + " с");
                     return;
                 }
 

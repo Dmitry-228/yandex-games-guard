@@ -92,7 +92,8 @@ namespace YandexGamesGuard
                 }
 
                 _engine.Start();
-                Application.Run(context);
+                using (var tabBridge = new BrowserTabBridge(_engine.ShouldCloseTab))
+                    Application.Run(context);
             }
             catch (Exception ex)
             {
